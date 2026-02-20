@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Piano</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <header class="header">
+      <h1>Mini Piano</h1>
+      <p class="subtitle">Click or drag across the keys to play</p>
+    </header>
+
+    <section class="controls" aria-label="Piano controls">
+      <div class="control-group">
+        <label for="volumeSlider">Volume</label>
+        <input type="range" id="volumeSlider" min="0" max="100" value="70">
+        <span id="volumeDisplay">70%</span>
+      </div>
+
+      <div class="control-group">
+        <label for="waveformSelect">Waveform</label>
+        <select id="waveformSelect">
+          <option value="sine">Sine</option>
+          <option value="square">Square</option>
+          <option value="triangle">Triangle</option>
+          <option value="sawtooth">Sawtooth</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label class="toggle-label">
+          <input type="checkbox" id="sustainToggle">
+          <span>Sustain</span>
+        </label>
+      </div>
+
+      <div class="control-group">
+        <label class="toggle-label">
+          <input type="checkbox" id="showNamesToggle">
+          <span>Note Names</span>
+        </label>
+      </div>
+
+      <div class="control-group">
+        <button id="marioBtn" class="btn btn-mario">🎮 Play Mario</button>
+      </div>
+    </section>
+
+    <div class="keyboard-wrapper">
+      <div class="keyboard-frame">
+        <div
+          class="keyboard"
+          id="keyboard"
+          role="group"
+          aria-label="Piano keyboard, C3 to B5"
+        ></div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span class="now-playing-label">Now playing:</span>
+      <span id="currentNote" aria-live="polite" aria-atomic="true">—</span>
+    </footer>
+
+    <!-- ── Drum Machine ─────────────────────────────────────────────────── -->
+    <section class="drum-section" aria-label="Drum machine">
+      <div class="drum-header">
+        <h2 class="drum-title">Drum Machine</h2>
+        <button id="drumPlayBtn" class="btn btn-play">▶ Play</button>
+      </div>
+
+      <div class="drum-controls">
+        <div class="control-group">
+          <label for="drumPattern">Pattern</label>
+          <select id="drumPattern">
+            <option value="0">Rock</option>
+            <option value="1">Funk</option>
+            <option value="2">Bossa Nova</option>
+            <option value="3">Electronic</option>
+            <option value="4">Hip Hop</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="drumBpm">BPM</label>
+          <input type="range" id="drumBpm" min="60" max="200" value="120">
+          <span id="drumBpmDisplay">120</span>
+        </div>
+
+        <div class="control-group">
+          <label for="drumVolume">Volume</label>
+          <input type="range" id="drumVolume" min="0" max="100" value="70">
+          <span id="drumVolumeDisplay">70%</span>
+        </div>
+      </div>
+
+      <div class="drum-grid-wrapper">
+        <div class="drum-grid" id="drumGrid"></div>
+      </div>
+    </section>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
